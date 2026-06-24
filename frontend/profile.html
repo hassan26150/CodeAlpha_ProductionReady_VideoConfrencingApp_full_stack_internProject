@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings | Nexus Meet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="dashboard.html" class="navbar-brand">
+                <i class="fas fa-video text-gradient"></i> Nexus Meet
+            </a>
+            <div class="nav-links" id="auth-links"></div>
+        </div>
+    </nav>
+
+    <main class="container" style="max-width: 600px; padding-top: 3rem; padding-bottom: 3rem;">
+        <div class="card">
+            <h2 style="margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">Profile Settings</h2>
+            
+            <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem;">
+                <img id="current-avatar" src="" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg-main);">
+                <div>
+                    <h3 id="display-name"></h3>
+                    <p id="display-username" style="color: var(--text-muted);"></p>
+                </div>
+            </div>
+
+            <form id="profile-form">
+                <div class="form-group">
+                    <label class="form-label">Profile Picture</label>
+                    <input type="file" id="profile-pic" accept="image/*" class="form-control" style="padding: 0.5rem;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">New Password (Optional)</label>
+                    <input type="password" id="password" class="form-control" placeholder="Leave blank to keep current">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="submit-btn" style="margin-top: 2rem;">Save Changes</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            AuthManager.requireAuth();
+            AuthManager.updateNavLinks();
+
+            try {
+                // Fetch fresh data
+                const user = await ApiService.getProfile();
+                
+                document.getElementById('current-avatar').src = `http://localhost:5001${user.profilePic}`;
+                document.getElementById('display-name').textContent = user.name;
+                document.getElementById('display-username').textContent = `@${user.username}`;
+                
+                document.getElementById('name').value = user.name;
+                document.getElementById('email').value = user.email;
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+
+            document.getElementById('profile-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('submit-btn');
+                btn.disabled = true;
+                btn.innerHTML = 'Saving...';
+
+                try {
+                    const formData = new FormData();
+                    formData.append('name', document.getElementById('name').value);
+                    formData.append('email', document.getElementById('email').value);
+                    
+                    const password = document.getElementById('password').value;
+                    if (password) formData.append('password', password);
+
+                    const fileInput = document.getElementById('profile-pic');
+                    if (fileInput.files[0]) {
+                        formData.append('profilePic', fileInput.files[0]);
+                    }
+
+                    await ApiService.updateProfile(formData);
+                    showToast('Profile updated successfully!');
+                    setTimeout(() => window.location.reload(), 1000);
+                } catch (error) {
+                    showToast(error.message, 'error');
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = 'Save Changes';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

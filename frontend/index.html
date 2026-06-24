@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Meet | Real-Time Video Collaboration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-video text-gradient"></i> Nexus Meet
+            </a>
+            <div class="nav-links" id="auth-links"></div>
+        </div>
+    </nav>
+
+    <main class="container" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh; text-align: center;">
+        <h1 style="font-size: 4rem; margin-bottom: 1rem;">Connect with <span class="text-gradient">anyone</span>,<br>from anywhere.</h1>
+        <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin-bottom: 2.5rem;">
+            Experience crystal-clear video conferencing, real-time collaboration, screen sharing, and interactive whiteboards—all in one professional platform.
+        </p>
+        <div style="display: flex; gap: 1rem;">
+            <a href="register.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 0.8rem 2rem;">Get Started for Free</a>
+            <a href="login.html" class="btn btn-outline" style="font-size: 1.1rem; padding: 0.8rem 2rem;">Log in to Account</a>
+        </div>
+        
+        <div style="margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; width: 100%; text-align: left;">
+            <div class="card" style="border: none; background: transparent; box-shadow: none; padding: 1rem;">
+                <i class="fas fa-video" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3 style="margin-bottom: 0.5rem;">HD Video Calls</h3>
+                <p style="color: var(--text-muted);">High-quality, low-latency video and audio powered by WebRTC.</p>
+            </div>
+            <div class="card" style="border: none; background: transparent; box-shadow: none; padding: 1rem;">
+                <i class="fas fa-chalkboard" style="font-size: 2rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                <h3 style="margin-bottom: 0.5rem;">Live Whiteboard</h3>
+                <p style="color: var(--text-muted);">Collaborate on ideas in real-time with an interactive digital canvas.</p>
+            </div>
+            <div class="card" style="border: none; background: transparent; box-shadow: none; padding: 1rem;">
+                <i class="fas fa-desktop" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3 style="margin-bottom: 0.5rem;">Screen Sharing</h3>
+                <p style="color: var(--text-muted);">Present documents, slides, and your entire desktop with one click.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (ApiService.token) {
+                window.location.href = 'dashboard.html';
+            }
+            AuthManager.updateNavLinks();
+        });
+    </script>
+</body>
+</html>
