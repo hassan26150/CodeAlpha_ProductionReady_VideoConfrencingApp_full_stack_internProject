@@ -1,0 +1,2 @@
+# CodeAlpha_ProductionReady_VideoConfrencingApp_full_stack_internProject
+🎥 Real-Time Video Conferencing &amp; Collaboration Platform  Production-ready video conferencing platform built with WebRTC, Socket.io, Node.js, and MongoDB. Features multi-user video calls, screen sharing, real-time chat, collaborative whiteboard, file sharing, secure authentication, and responsive design inspired by Zoom and Google Meet.
